@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Brawl Stars JS Clone - Battle Royale Edition</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="loading-screen">
+        <h1>BRAWL JS 3D...</h1>
+    </div>
+
+    <div id="menu-overlay">
+        <h1>BRAWL STARS</h1>
+        <p>BATTLE ROYALE EDITION (10 JOUEURS)</p>
+        <div style="margin: 20px; font-size: 18px; color: #ffdd00; line-height: 1.5;">
+            ZQSD / Flèches : Se déplacer<br>Joystick Droit / Souris : Viser et Tirer<br>
+            <b>Objectif : Soyez le dernier survivant !</b>
+        </div>
+        <button class="btn-brawl" id="play-button">BRAWL !</button>
+    </div>
+
+    <div id="game-over-screen">
+        <h1 id="end-status" style="font-size: 70px; -webkit-text-stroke: 3px #000; margin-bottom: 10px;">VAINCU !</h1>
+        <p id="final-score" style="font-size: 32px; margin: 10px;">Eliminations : 0</p>
+        <p id="final-rank" style="font-size: 24px; color: #ccc;">Rang : 10ème</p>
+        <button class="btn-brawl" onclick="location.reload()">REJOUER</button>
+    </div>
+
+    <div id="game-container">
+        <div id="hud">
+            <div class="stats-top">
+                <div id="remaining-count">10</div>
+                <div id="kill-count">0</div>
+            </div>
+
+            <div class="player-info">
+                <div class="bar-container"><div id="hp-bar" class="bar-fill"></div></div>
+                <div id="ammo-bar">
+                    <div class="ammo-slot"></div>
+                    <div class="ammo-slot"></div>
+                    <div class="ammo-slot"></div>
+                </div>
+                <div class="bar-container" style="height: 10px;"><div id="super-bar" class="bar-fill"></div></div>
+            </div>
+
+            <div id="move-joystick" class="joystick-container">
+                <div class="joystick-knob" id="move-knob"></div>
+            </div>
+            <div id="shoot-joystick" class="joystick-container">
+                <div class="joystick-knob" id="shoot-knob" style="background: var(--brawl-red);"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
